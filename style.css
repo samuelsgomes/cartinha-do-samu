@@ -1,0 +1,199 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #0b0914; /* Um tom de noite bem profundo */
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+}
+
+.main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  transition: all 0.6s ease-in-out;
+}
+
+/* O Cartão */
+.love-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  width: 100%;
+  max-width: 400px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+/* Foto com filtro aconchegante */
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 320px;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%) sepia(10%); /* Tom levemente quentinho de foto antiga */
+}
+
+.heart-badge {
+  position: absolute;
+  bottom: -20px;
+  right: 24px;
+  background: linear-gradient(135deg, #b765ed, #6e13ed);
+  font-size: 1.2rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  box-shadow: 0 10px 20px rgba(189, 115, 224, 0.3);
+}
+
+/* Textos */
+.card-content {
+  padding: 32px 24px 28px 24px;
+  color: #f3f0f7;
+}
+
+.card-content h2 {
+  font-family: 'Caveat', cursive;
+  font-size: 2.5rem;
+  color: #a270f5; 
+  margin: 0 0 12px 0;
+}
+
+.love-letter {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.85;
+  margin-bottom: 12px;
+}
+
+.love-letter2 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #9d81e0; 
+  margin-bottom: 24px;
+}
+
+/* Botão "Sem parecer comercial" */
+.magic-btn {
+  background: linear-gradient(135deg, #8b5bbf, #2e064e);
+  color: white;
+  border: none;
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 20px;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(30, 5, 48, 0.2);
+}
+
+.magic-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(52, 15, 66, 0.4);
+}
+
+/* Área do Coração */
+.heart-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 1;
+  z-index: 5;
+  transition: opacity 0.8s ease;
+}
+
+/* Esconde o SVG estrutural mantendo-o legível para o script */
+.oculto-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1;
+}
+
+/* CORREÇÃO: Alinhamento centralizado absoluto da mensagem na segunda tela */
+.interface {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  pointer-events: none;
+  color: white;
+  padding: 0 20px;
+  box-sizing: border-box;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.interface h1 {
+  font-family: 'Caveat', cursive;
+  font-size: 3.5rem; 
+  margin: 0;
+  color: #ff597b;
+  text-shadow: 0 0 15px rgba(255, 89, 123, 0.6);
+}
+
+.interface p {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  margin: 8px 0 24px 0;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+.back-btn {
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 10px 22px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+.hide {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
